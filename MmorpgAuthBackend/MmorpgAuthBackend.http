@@ -1,0 +1,6 @@
+@MmorpgAuthBackend_HostAddress = http://localhost:5102
+
+GET {{MmorpgAuthBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

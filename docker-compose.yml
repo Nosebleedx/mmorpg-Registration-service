@@ -1,0 +1,22 @@
+version: '3.4'
+
+services:
+  mmorpgauthbackend:
+    image: ${DOCKER_REGISTRY-}mmorpgauthbackend
+    ports:
+      - "8080:8080"
+    build:
+      context: MmorpgAuthBackend
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+  
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: SecurityAdmin
+      POSTGRES_PASSWORD: qwerty
+      POSTGRES_DB: mmorpgAuthService
+    ports:
+      - "5432:5432"
+
